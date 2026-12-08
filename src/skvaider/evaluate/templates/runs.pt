@@ -1,0 +1,23 @@
+<p tal:condition="not runs" class="text-secondary">Noch keine Läufe.</p>
+<table tal:condition="runs" class="table table-sm align-middle">
+  <thead>
+    <tr><th>Lauf</th><th>Start (UTC)</th><th>Dauer</th><th>Status</th>
+        <th>Tests</th><th>success</th><th>failure</th><th>error</th>
+        <th>Modell</th><th>testset_hash</th><th>script_hash</th></tr>
+  </thead>
+  <tbody>
+    <tal:run repeat="run runs"><tr tal:define="a run.aggregate or {}">
+      <td><a href="${request.route_url('run', id=run.id)}">#${run.id}</a></td>
+      <td>${run.started_at.strftime('%Y-%m-%d %H:%M:%S')}</td>
+      <td>${'%.1f s' % run.duration_seconds if run.duration_seconds is not None else '…'}</td>
+      <td><span metal:use-macro="load: status.pt" tal:define="status run.status"/></td>
+      <td>${a.get('total')}</td>
+      <td class="text-success">${a.get('success')}</td>
+      <td class="text-warning">${a.get('failure')}</td>
+      <td class="text-danger">${a.get('error')}</td>
+      <td>${run.model}</td>
+      <td><code title="${run.testset_hash}">${(run.testset_hash or '')[:19]}</code></td>
+      <td><code title="${run.script_hash}">${(run.script_hash or '')[:19]}</code></td>
+    </tr></tal:run>
+  </tbody>
+</table>

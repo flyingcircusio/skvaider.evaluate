@@ -1,0 +1,2 @@
+<span metal:define-macro="status"
+      class="badge ${'text-bg-success' if status == 'completed' else 'text-bg-danger' if status == 'error' else 'text-bg-secondary'}">${status}</span>

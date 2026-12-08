@@ -1,0 +1,20 @@
+# Devenv
+.devenv*
+devenv.local.nix
+devenv.local.yaml
+
+# direnv
+.direnv
+
+# python
+__pycache__
+.venv/
+
+# Patrick local environment secrets
+Team_uebungen/Patrick/.env
+Team_uebungen/Patrick/Results/ergebnisse.sqlite3
+Team_uebungen/Patrick/pilot/.env
+Team_uebungen/Patrick/pilot/Results/ergebnisse.sqlite3
+
+.coverage
+.DS_Store

@@ -1,0 +1,19 @@
+# GermEval 2014 NER gegen ein LLM (deutsche Sätze, Entitäten PER/LOC/ORG/OTH)
+# Testset: testset.jsonl, beim ersten Lauf aus Hugging Face erzeugt
+# (GermanEval/germeval_14, Test-Split, CC BY 4.0).
+
+[eval]
+name = "germeval"
+description = "Named Entities in deutschen Sätzen finden und mit GermEval 2014 vergleichen."
+entrypoint = "python -m germeval_eval"
+timeout_seconds = 900
+
+[env]
+BASE_URL = "https://llm.lab.f4-w.de/v1"
+MODEL = "GLM-5.3-Flash-NVFP4"
+# Nur beim Erzeugen von testset.jsonl wirksam:
+GERMEVAL_SAMPLE = "50"
+GERMEVAL_SEED = "42"
+
+[secrets]
+names = ["OPENAI_API_KEY"]

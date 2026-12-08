@@ -1,0 +1,15 @@
+# Frage-Antwort-Test gegen Qwen 3.8 27B auf demselben Server wie GLM
+# (BASE_URL und Modell werden in diesem Manifest gesetzt.)
+
+[eval]
+name = "fragen-qwen"
+description = "Wie fragen, aber mit Qwen 3.8 27B statt GLM."
+entrypoint = "python -m fragen_eval"
+timeout_seconds = 900
+
+[env]
+BASE_URL = "https://llm.lab.f4-w.de/v1"
+MODEL = "qwen3.8-27b"
+
+[secrets]
+names = ["OPENAI_API_KEY"]

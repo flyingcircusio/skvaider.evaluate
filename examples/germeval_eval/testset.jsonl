@@ -1,0 +1,50 @@
+{"case_id": "germeval14-test-00053", "satz": "Der Eintritt ist frei , die Veranstaltung beginnt um 19 Uhr .", "soll": []}
+{"case_id": "germeval14-test-00204", "satz": "Sogar mit eigenem Skilift .", "soll": []}
+{"case_id": "germeval14-test-00217", "satz": "Amerikanern etwa fehlt völlig das Gespür dafür .", "soll": []}
+{"case_id": "germeval14-test-00244", "satz": "Der Plan zum Mord an Brestir und Beinir stand so fest .", "soll": [{"text": "Brestir", "type": "PER"}, {"text": "Beinir", "type": "PER"}]}
+{"case_id": "germeval14-test-00260", "satz": "\" Das ist jemand , der immer noch mehr will \" , sagte die reichste Frau Frankreichs dem Magazin \" Paris-Match \" .", "soll": [{"text": "Frankreichs", "type": "LOC"}, {"text": "Paris-Match", "type": "ORG"}]}
+{"case_id": "germeval14-test-00355", "satz": "Nach der Volksschule war Ege zunächst Hausfrau .", "soll": [{"text": "Ege", "type": "PER"}]}
+{"case_id": "germeval14-test-00645", "satz": "Einerseits befördern die Medienberichte sicher so genannte Trittbrettfahrer .", "soll": []}
+{"case_id": "germeval14-test-00712", "satz": "Ein solches Zentrum würde die deutsch-polnischen Beziehungen sicher nicht verbessern .", "soll": []}
+{"case_id": "germeval14-test-00759", "satz": "Das schadet Deutschland \" , sagte der SPD-Fraktionsvorsitzende im Bundestag der \" Frankfurter Allgemeinen Sonntagszeitung \" laut Vorabbericht vom Samstag .", "soll": [{"text": "Deutschland", "type": "LOC"}, {"text": "Bundestag", "type": "ORG"}, {"text": "Frankfurter Allgemeinen Sonntagszeitung", "type": "ORG"}]}
+{"case_id": "germeval14-test-00767", "satz": "Auf diese folgte wieder eine Regierung der Historischen Partei .", "soll": [{"text": "Historischen Partei", "type": "ORG"}]}
+{"case_id": "germeval14-test-00792", "satz": "In den Vorstand des Syndikats wurde er im Jahre 1926 berufen .", "soll": []}
+{"case_id": "germeval14-test-00837", "satz": "Er habe seiner Frau versprochen , nur eine Amtszeit als Außenminister zu arbeiten , sagte er .", "soll": []}
+{"case_id": "germeval14-test-00839", "satz": "\" Das ist meine Freizeitbeschäftigung \" , erzählt sie .", "soll": []}
+{"case_id": "germeval14-test-00912", "satz": "Die offizielle Vereinssprache war polnisch .", "soll": []}
+{"case_id": "germeval14-test-01022", "satz": "Als Biggi dann noch von großen Ausgaben und geplanten Kreditaufnahmen des Vaters hört , verlässt sie Jochen und kehrt nach Haus zurück .", "soll": [{"text": "Biggi", "type": "PER"}, {"text": "Jochen", "type": "PER"}]}
+{"case_id": "germeval14-test-01143", "satz": "Die kriminelle Schmuddelaffäre ist deshalb zugleich ein schwerer Schlag für die paritätische Mitbestimmung und das längst überholte VW-Gesetz .", "soll": []}
+{"case_id": "germeval14-test-01273", "satz": "Abgeordnete der Opposition schlugen um sich , warfen mit Sesseln und versuchten , die Türen zum Sitzungssaal zu blockieren .", "soll": []}
+{"case_id": "germeval14-test-01307", "satz": "Es gibt Preisverleihungen , zu denen man als Geehrter gern hingeht .", "soll": []}
+{"case_id": "germeval14-test-01628", "satz": "\" Amon ist roter Wunschkandidat für fast alles im ORF .", "soll": [{"text": "Amon", "type": "PER"}, {"text": "ORF", "type": "ORG"}]}
+{"case_id": "germeval14-test-01763", "satz": "Trotzdem wurde über seine Eignung in den Niederlanden öffentlich heftig diskutiert .", "soll": [{"text": "Niederlanden", "type": "LOC"}]}
+{"case_id": "germeval14-test-01791", "satz": "Eine gut gelöste Aufgabe ist ihnen bereits Befriedigung genug .", "soll": []}
+{"case_id": "germeval14-test-01805", "satz": "Der Börsenbetreiber wolle alternative Handelsplattformen lancieren und im Herbst mit einem neuen Preismodell für neue Impulse zur Belebung der Handelsaktivität sorgen .", "soll": []}
+{"case_id": "germeval14-test-01828", "satz": "Von Juli bis Oktober 1994 war das U-Boot noch einmal für 16 Tage im Einsatz .", "soll": []}
+{"case_id": "germeval14-test-01905", "satz": "Die Ordnung der Faktorgruppe wird der Index von in genannt und mit bezeichnet .", "soll": []}
+{"case_id": "germeval14-test-02006", "satz": "Das Haus zur Mücke dient seither als Schulgebäude , per 2008 als « Weiterbildungsschule » ( 8- und 9. Schuljahr der obligatorischen Volksschule ) .", "soll": [{"text": "Haus zur Mücke", "type": "LOC"}]}
+{"case_id": "germeval14-test-02166", "satz": "Außerdem solle der Baum gleichmäßig gewachsen sein .", "soll": []}
+{"case_id": "germeval14-test-02253", "satz": "Mit 51.349 Einwohnern im Jahr 2006 ist Ardakan die zweitgrößte Stadt der Provinz .", "soll": [{"text": "Ardakan", "type": "LOC"}]}
+{"case_id": "germeval14-test-02276", "satz": "Dass sie dort immer wieder auch auf Teilnehmer wie auf Dozenten der Weimarer Kurse treffen , sei nur am Rande erwähnt .", "soll": []}
+{"case_id": "germeval14-test-02278", "satz": "Am 17. Juli , einen Tag vor Vollmond , zieht übrigens die Mondkugel südlich von Jupiter vorbei .", "soll": [{"text": "Jupiter", "type": "LOC"}]}
+{"case_id": "germeval14-test-02757", "satz": "Begrich kennt die besondere Situation , als Externer bei der Polizei zu lehren .", "soll": [{"text": "Begrich", "type": "PER"}]}
+{"case_id": "germeval14-test-02787", "satz": "Als Beispiel für die deutsch-russische Zusammenarbeit nannte Parzinger die Ausstellung \" Im Zeichen des goldenen Greifen .", "soll": [{"text": "Parzinger", "type": "PER"}, {"text": "Im Zeichen des goldenen Greifen", "type": "OTH"}]}
+{"case_id": "germeval14-test-02817", "satz": "Am 21. Dezember 1848 wurde er als charakterisierter Major zum Adjutanten von Prinz Karl von Bayern ausgewählt .", "soll": [{"text": "Karl von Bayern", "type": "PER"}]}
+{"case_id": "germeval14-test-02940", "satz": "So reichert sich zum Beispiel im Kopfsalat in der dunklen Jahreszeit mehr Nitrat an als im Sommer .", "soll": []}
+{"case_id": "germeval14-test-03100", "satz": "Beide Nebenprojekte veröffentlichte er auf seinem eigenen Label RekordsRekords .", "soll": [{"text": "RekordsRekords", "type": "ORG"}]}
+{"case_id": "germeval14-test-03112", "satz": "Im selben Jahr begründete Henry Mathews zusammen mit Helmut Paschlau und Axel Köhler-Schnura den Dachverband der Kritischen Aktionärinnen und Aktionäre .", "soll": [{"text": "Henry Mathews", "type": "PER"}, {"text": "Helmut Paschlau", "type": "PER"}, {"text": "Axel Köhler-Schnura", "type": "PER"}]}
+{"case_id": "germeval14-test-03436", "satz": "Die Hornbach AG betreibt in Deutschland und Europa 124 Bau- und Gartenmärkte , zwei davon im Saarland .", "soll": [{"text": "Hornbach AG", "type": "ORG"}, {"text": "Deutschland", "type": "LOC"}, {"text": "Europa", "type": "LOC"}, {"text": "Saarland", "type": "LOC"}]}
+{"case_id": "germeval14-test-03456", "satz": "Die zahlreichen Übungen und Lehrgangsbesuche sowie der Ausbildungsstand der Abteilung Bettringen seien gut und lobenswert .", "soll": [{"text": "Bettringen", "type": "LOC"}]}
+{"case_id": "germeval14-test-03462", "satz": "Eine am Dienstag veröffentlichte Studie ergab , dass 82 Prozent aller Holländer einen Computer nutzen , 72 Prozent von ihnen surfen im Internet .", "soll": []}
+{"case_id": "germeval14-test-03679", "satz": "Für die Kodierung werden substantielle und theoretische Codes verwendet : Die substantiellen Codes werden in offene und selektive Codes unterteilt .", "soll": []}
+{"case_id": "germeval14-test-03763", "satz": "Bogner soll einen Mann getötet haben , um dessen Identität anzunehmen .In den letzten 7 Tagen schon 216 mal gelesen - zuletzt am 29.08.2006 um 12:11.", "soll": [{"text": "Bogner", "type": "PER"}]}
+{"case_id": "germeval14-test-04139", "satz": "Das Schloss mit seinen mehr als 100 Zimmern ist aber auch in anderer Hinsicht bemerkenswert : In Flyvie Castle spukt die Grüne Lady .", "soll": [{"text": "Flyvie Castle", "type": "LOC"}, {"text": "Grüne Lady", "type": "PER"}]}
+{"case_id": "germeval14-test-04392", "satz": "In Deutschland hat Höft & Wessel den VDV-KA , den Kernapplikationsstandard des Verbandes Deutscher Verkehrsunternehmen , in seine Produkte integriert .", "soll": [{"text": "Deutschland", "type": "LOC"}, {"text": "Höft & Wessel", "type": "ORG"}, {"text": "Verbandes Deutscher Verkehrsunternehmen", "type": "ORG"}]}
+{"case_id": "germeval14-test-04464", "satz": "Ja , wir müssen , so bitter diese Aussage auch ist , weiter mit Verlusten und Verwundeten rechnen .", "soll": []}
+{"case_id": "germeval14-test-04467", "satz": "Im Jahr 2000 hatte das County 9615 Einwohner und eine Bevölkerungsdichte von 5 Einwohner / km² .", "soll": []}
+{"case_id": "germeval14-test-04522", "satz": "Angesichts der überaus wackligen konjunkturellen Situation scheinen solchen Ausbeuten derzeit aber noch weit entfernt .", "soll": []}
+{"case_id": "germeval14-test-04597", "satz": "Er war von der englischen Regierungsform sehr beeindruckt .", "soll": []}
+{"case_id": "germeval14-test-04827", "satz": "1973 wurde ein erster kommunaler Kindergarten im Biwak eröffnet .", "soll": [{"text": "Biwak", "type": "LOC"}]}
+{"case_id": "germeval14-test-04837", "satz": "Diese hatte allerdings mit deutlicher Verzögerung begonnen .", "soll": []}
+{"case_id": "germeval14-test-04931", "satz": "Angesichts der Geschäftsentwicklung rechnet Knezevic « mit rund 2000 Neueinstellungen » in diesem Jahr .", "soll": [{"text": "Knezevic", "type": "PER"}]}
+{"case_id": "germeval14-test-04945", "satz": "Als einer von drei Tierpflegeläden in der Nachbarschaft sorgen sich Xiao Liu und ihre zwei Kollegen um das Wohlbefinden der vierbeinigen Haustiere .", "soll": [{"text": "Xiao Liu", "type": "PER"}]}

@@ -15,7 +15,6 @@ dependencies = [
     "pydantic>=2.13.5",
     "pyramid>=2.1",
     "pyramid_chameleon",
-    "pyramid_debugtoolbar",
     "pyramid_retry",
     "pyramid_tm",
     "sqlalchemy",
@@ -29,7 +28,10 @@ dependencies = [
 dev = [
     # keep-sorted start
     "WebTest",
-    "prek==0.5.10",         # keep in sync with prek.toml and CI
+    "basedpyright>=1.40.2",
+    "openai>=3.42.1",       # tests of examples/fragen_eval
+    "pre-commit>=4.7.0",
+    "pyramid_debugtoolbar",
     "pytest",
     "pytest-asyncio",
     "pytest-cache",
@@ -38,7 +40,8 @@ dev = [
     "pytest-rerunfailures",
     "pytest-timeout",
     "pytest-xdist",
-    "ruff==0.16.8",         # keep in sync with prek.toml
+    "requests>=2.34.2",     # tests of examples/customer_test
+    "ruff==0.16.8",         # keep in sync with pre-commit
     # keep-sorted end
 ]
 
@@ -56,6 +59,7 @@ exclude-newer = "7 days"
 [project.scripts]
 # keep-sorted start
 skvaider-evaluate = "skvaider.evaluate.cli:main"
+skvaider-runner = "skvaider.evaluate.cli:runner_main"
 # keep-sorted end
 
 [tool.ruff]
@@ -76,4 +80,5 @@ typeCheckingMode = "standard"
 venvPath = "."
 pythonVersion = "3.14"
 venv = ".devenv/state/venv"
-include = ["src"]
+extraPaths = ["src", "examples", "examples/customer_test/src"]
+include = ["src", "examples", "Team_uebungen"]

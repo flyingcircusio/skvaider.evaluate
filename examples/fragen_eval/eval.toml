@@ -1,0 +1,14 @@
+# Frage-Antwort-Test gegen ein LLM (Basis: ../frage_antwort_run.py)
+
+[eval]
+name = "fragen"
+description = "Fragen aus testdaten.csv an das LLM stellen und mit der Sollantwort vergleichen."
+entrypoint = "python -m fragen_eval"
+timeout_seconds = 600
+
+[env]
+BASE_URL = "https://llm.lab.f4-w.de/v1"
+MODEL = "GLM-5.3-Flash-NVFP4"
+
+[secrets]
+names = ["OPENAI_API_KEY"]

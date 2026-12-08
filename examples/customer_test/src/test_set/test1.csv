@@ -1,0 +1,11 @@
+id, system_prompt, user_prompt, expected_response
+1, "antworte kurz", "was ist die Hauptstadt von Deutschland?", "Berlin"
+2, "antworte kurz", "wie viele Tage hat eine Woche?", "7"
+3, "antworte kurz", "welche Farbe hat eine reife Banane meistens?", "Gelb"
+4, "antworte kurz", "wie heißt unser Planet?", "Erde"
+5, "antworte kurz", "wie viel ist 2 plus 3?", "5"
+6, "antworte kurz", "welches Tier sagt Miau?", "Katze"
+7, "antworte kurz", "in welcher Jahreszeit ist es meistens am kältesten?", "Winter"
+8, "antworte kurz", "wie heißt die Hauptstadt von Frankreich?", "Paris"
+9, "antworte kurz", "welches Getränk bekommt man von Kühen?", "Milch"
+10, "antworte kurz", "wie viele Beine hat eine Spinne?", "8"

@@ -1,0 +1,9 @@
+[project]
+name = "fragen-eval"
+version = "0.1.0"
+description = "Frage-Antwort-Test gegen ein LLM als Kundenprogramm für den Runner."
+requires-python = ">=3.12"
+dependencies = ["openai"]
+
+[tool.uv]
+package = false

@@ -1,0 +1,20 @@
+<div metal:use-macro="load: layout.pt">
+  <div metal:fill-slot="content">
+    <p><a href="${request.route_url('home')}">&larr; Übersicht</a></p>
+    <h1>${entry.name}</h1>
+    <p class="text-secondary" tal:condition="evaluation">${evaluation.manifest['eval']['description']}</p>
+    <p><code>${entry.source}</code></p>
+
+    <div class="mb-4">
+      <button class="btn btn-primary"
+              hx-post="${request.route_url('start_run', name=entry.name)}"
+              hx-target="#start-message"
+              hx-disabled-elt="this">Lauf starten</button>
+      <span id="start-message" class="ms-2 text-secondary"></span>
+      <div class="form-text">Entspricht <code>uv run skvaider-runner run ${entry.name}</code>.</div>
+    </div>
+
+    <div hx-get="${request.route_url('evaluation_runs', name=entry.name)}"
+         hx-trigger="load, every 3s">Lade Läufe …</div>
+  </div>
+</div>

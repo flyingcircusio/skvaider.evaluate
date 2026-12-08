@@ -1,0 +1,117 @@
+# Runner-Konfiguration für dieses Repo
+#
+# Aufruf aus dem Wurzelverzeichnis des Repos:
+#     uv run skvaider-runner db upgrade
+#     uv run skvaider-runner check <name>
+#     uv run skvaider-runner run <name>
+#     uv run skvaider-runner serve
+# Alle relativen Pfade gelten relativ zum Arbeitsverzeichnis des Runners,
+# also zum Wurzelverzeichnis des Repos.
+
+# Arbeitsverzeichnis für Laufzeitdaten. Die SQLite-Datenbank liegt unter
+# <directory>/evaluate.sqlite3.
+directory = "var/"
+
+# Basisverzeichnis für Laufergebnisse. Jeder Lauf bekommt ein eigenes
+# Unterverzeichnis <runs_dir>/<run_id>/. Ohne Angabe: <directory>/runs.
+runs_dir = "var/runs"
+
+# Dashboard (skvaider-runner serve)
+[server]
+host = "127.0.0.1"
+port = 8506
+
+# Registrierte Evaluationen. "name" ist der Name für die CLI, "path" zeigt auf
+# das Kunden-Repo mit seiner eval.toml. Jedes Repo läuft in seiner eigenen
+# Python-Umgebung aus seiner pyproject.toml und uv.lock.
+# Optional:
+#   manifest       = andere Manifest-Datei im selben Repo, z. B. für ein
+#                    zweites Modell
+#   python_project = Projekt, dessen Umgebung stattdessen genutzt wird
+#                    (nur für Programme, die sich bewusst eine Umgebung
+#                    teilen, nur zusammen mit path)
+#
+# Statt "path" lässt sich, wie bei GitHub-/Forgejo-Actions, ein Git-Repo
+# mit festem Stand eintragen. Der Runner klont es nach <directory>/repos/,
+# pinnt jeden Lauf auf einen Commit und speichert ihn als script_hash:
+#   repo   = "https://…", "ssh://…", "git@host:pfad" oder "file://…"
+#   ref    = Branch, Tag oder Commit-Hash
+#   subdir = optional: Unterverzeichnis mit der eval.toml
+# Zugangsdaten gehören nicht hierher, sondern in SSH-Schlüssel oder den
+# Git-Credential-Helper des Runner-Benutzers.
+# Optional auf oberster Ebene: allowed_repos = ["https://git.example.com/"]
+# beschränkt die erlaubten Quellen.
+
+# Beispielprogramme des Runners
+[[evaluations]]
+name = "dummy"
+path = "examples/dummy_eval"
+
+[[evaluations]]
+name = "broken"
+path = "examples/broken_eval"
+
+# Frage-Antwort-Test (fragen und fragen-qwen brauchen OPENAI_API_KEY)
+[[evaluations]]
+name = "fragen"
+path = "examples/fragen_eval"
+
+[[evaluations]]
+name = "fragen-ollama"
+path = "examples/fragen_eval"
+manifest = "eval.ollama.toml"
+
+[[evaluations]]
+name = "fragen-qwen"
+path = "examples/fragen_eval"
+manifest = "eval.qwen.toml"
+
+# Eriks customer_test
+[[evaluations]]
+name = "erik"
+path = "examples/customer_test"
+
+# GermEval 2014 NER (germeval braucht OPENAI_API_KEY, germeval-ollama nicht)
+[[evaluations]]
+name = "germeval"
+path = "examples/germeval_eval"
+
+[[evaluations]]
+name = "germeval-ollama"
+path = "examples/germeval_eval"
+manifest = "eval.ollama.toml"
+
+# Qwen 4 35B-A3B auf dem Lab-Server, braucht OPENAI_API_KEY.
+[[evaluations]]
+name = "germeval-qwen4"
+path = "examples/germeval_eval"
+manifest = "eval.qwen4.toml"
+
+# GermEval aus dem öffentlichen Git-Repo, wie eine Action: Der Runner klont
+# es nach var/repos/germeval-repo/ und speichert den Commit als script_hash.
+# ref = "main" nimmt bei jedem Lauf den neuesten Stand; für feste Ergebnisse
+# einen Tag oder Commit-Hash eintragen.
+[[evaluations]]
+name = "germeval-repo"
+repo = "https://github.com/drpatrickbartels/evaluation.git"
+ref = "main"
+subdir = "germeval"
+manifest = "eval.ollama.toml"
+
+# Derselbe Code mit eval.toml: GLM-5.3-Flash auf llm.lab.f4-w.de.
+# Braucht OPENAI_API_KEY in der Umgebung des Runners:
+#     $env:OPENAI_API_KEY = "…"
+[[evaluations]]
+name = "germeval-repo-glm"
+repo = "https://github.com/drpatrickbartels/evaluation.git"
+ref = "main"
+subdir = "germeval"
+
+# Qwen 4 35B-A3B aus dem GitHub-Repo; eval.qwen4.toml muss dafür in
+# germeval/ hochgeladen sein. Braucht OPENAI_API_KEY.
+[[evaluations]]
+name = "germeval-repo-qwen4"
+repo = "https://github.com/drpatrickbartels/evaluation.git"
+ref = "main"
+subdir = "germeval"
+manifest = "eval.qwen4.toml"

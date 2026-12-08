@@ -1,0 +1,30 @@
+<div metal:use-macro="load: layout.pt">
+  <div metal:fill-slot="content">
+    <h1 class="mb-4">Evaluationen</h1>
+    <p tal:condition="not rows" class="text-secondary">
+      Keine Evaluationen registriert. Trage sie in src/evaluation_runner/runner.toml unter
+      <code>[[evaluations]]</code> ein.
+    </p>
+    <table tal:condition="rows" class="table align-middle">
+      <thead>
+        <tr><th>Name</th><th>Kunden-Repo</th><th>Letzter Lauf</th>
+            <th>Status</th><th>Erfolgsquote</th></tr>
+      </thead>
+      <tbody>
+        <tr tal:repeat="row rows">
+          <td><a href="${request.route_url('evaluation', name=row.entry.name)}">${row.entry.name}</a></td>
+          <td><code>${row.entry.source}</code></td>
+          <tal:block condition="row.last">
+            <td><a href="${request.route_url('run', id=row.last.id)}">#${row.last.id}</a>
+                <span class="text-secondary">${row.last.started_at.strftime('%Y-%m-%d %H:%M')} UTC</span></td>
+            <td><span metal:use-macro="load: status.pt" tal:define="status row.last.status"/></td>
+          </tal:block>
+          <tal:block condition="not row.last">
+            <td colspan="2" class="text-secondary">noch kein Lauf</td>
+          </tal:block>
+          <td>${row.rate}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

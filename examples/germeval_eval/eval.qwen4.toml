@@ -1,0 +1,23 @@
+# GermEval 2014 NER, gleiches Programm wie eval.toml, aber mit Qwen 4 35B-A3B
+# auf dem Lab-Server. In runner.toml mit manifest = "eval.qwen4.toml"
+# registriert.
+
+[eval]
+name = "germeval-qwen4"
+description = "Wie germeval, aber gegen Qwen 4 35B-A3B auf dem Lab-Server."
+entrypoint = "python -m germeval_eval"
+timeout_seconds = 1200
+
+[env]
+BASE_URL = "https://llm.lab.f4-w.de/v1"
+MODEL = "qwen4-35b-a3b"
+GERMEVAL_SAMPLE = "50"
+GERMEVAL_SEED = "42"
+# Qwen denkt standardmäßig vor der Antwort. Bei Abbrüchen nach max_tokens
+# die Denkphase abschalten (falls der Server reasoning_effort unterstützt)
+# oder das Budget erhöhen:
+# GERMEVAL_THINK = "false"
+# GERMEVAL_MAX_TOKENS = "4096"
+
+[secrets]
+names = ["OPENAI_API_KEY"]

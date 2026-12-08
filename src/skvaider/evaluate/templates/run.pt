@@ -1,0 +1,43 @@
+<div metal:use-macro="load: layout.pt">
+  <div metal:fill-slot="content">
+    <p><a href="${request.route_url('evaluation', name=run.evaluation.name)}">&larr; ${run.evaluation.name}</a></p>
+    <h1>Lauf #${run.id} <span metal:use-macro="load: status.pt" tal:define="status run.status"/></h1>
+
+    <div class="alert alert-danger" tal:condition="run.errors">
+      <strong>Fehler</strong>
+      <ul class="mb-0"><li tal:repeat="error run.errors">${error}</li></ul>
+    </div>
+
+    <h2 class="h4 mt-4">Aggregat</h2>
+    <p class="text-secondary">Erfolgsquote ${rate}, Exit-Code ${run.exit_code},
+      Dauer ${'%.1f s' % run.duration_seconds if run.duration_seconds is not None else 'läuft …'}</p>
+    <table class="table table-sm w-auto" tal:condition="run.aggregate">
+      <tr tal:repeat="item run.aggregate.items()">
+        <th class="pe-4">${item[0]}</th><td><code>${item[1]}</code></td>
+      </tr>
+    </table>
+
+    <h2 class="h4 mt-4">Einzelergebnisse (${len(run.case_results)})</h2>
+    <table class="table table-sm align-top" tal:condition="run.case_results">
+      <thead>
+        <tr><th>case_id</th><th>Status</th><th>Latenz (ms)</th>
+            <th>Tokens in/out</th><th>details</th></tr>
+      </thead>
+      <tbody>
+        <tr tal:repeat="case run.case_results">
+          <td>${case.case_id}</td>
+          <td class="${'text-success' if case.status == 'success' else 'text-warning' if case.status == 'failure' else 'text-danger'}">${case.status}</td>
+          <td>${case.latency_ms}</td>
+          <td>${case.tokens_in} / ${case.tokens_out}</td>
+          <td><details tal:condition="case.details"><summary>anzeigen</summary>
+            <pre class="mb-0">${json(case.details)}</pre></details></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <details class="mt-4" tal:condition="log">
+      <summary>runner.log</summary>
+      <pre class="bg-body-tertiary p-2">${log}</pre>
+    </details>
+  </div>
+</div>

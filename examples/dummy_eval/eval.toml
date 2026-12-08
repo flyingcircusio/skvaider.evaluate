@@ -1,0 +1,11 @@
+[eval]
+name = "dummy"
+description = "Datumsformate umwandeln: 5 feste Fälle, ohne LLM."
+entrypoint = "python -m dummy_eval"
+timeout_seconds = 60
+
+[env]
+LLM_MODEL = "dummy-model"
+
+[secrets]
+names = []

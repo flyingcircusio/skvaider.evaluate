@@ -1,0 +1,9 @@
+[project]
+name = "germeval-eval"
+version = "0.1.0"
+description = "GermEval 2014 NER gegen ein LLM als Kundenprogramm für den Runner."
+requires-python = ">=3.12"
+dependencies = ["openai"]
+
+[tool.uv]
+package = false

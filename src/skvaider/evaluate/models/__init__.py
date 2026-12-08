@@ -6,9 +6,10 @@ from sqlalchemy.orm import configure_mappers, sessionmaker
 
 # Import or define all models here to ensure they are attached to the
 # ``Base.metadata`` prior to any initialization routines.
-from .mymodel import MyModel  # flake8: noqa
+from .evaluation import CaseResult, Evaluation, Run
+from .mymodel import MyModel
 
-__all__ = ["MyModel"]
+__all__ = ["CaseResult", "Evaluation", "MyModel", "Run"]
 
 # Run ``configure_mappers`` after defining all of the models to ensure
 # all relationships can be setup.
@@ -88,7 +89,9 @@ def get_tm_session(session_factory, transaction_manager, request=None):
 def upgrade(engine):
     config = alembic.config.Config()
     config.set_main_option("script_location", "skvaider.evaluate:alembic")
-    config.set_main_option("sqlalchemy.url", str(engine.url))
+    # configparser treats "%" as interpolation; URL-encoded paths contain it.
+    url = engine.url.render_as_string(hide_password=False)
+    config.set_main_option("sqlalchemy.url", url.replace("%", "%%"))
     with engine.connect() as connection:
         config.attributes["connection"] = connection
         alembic.command.upgrade(config, "head")
@@ -118,8 +121,7 @@ def includeme(config):
     # hook to share the dbengine fixture in testing
     dbengine = settings.get("dbengine")
     if not dbengine:
-        url = f"sqlite+pysqlite:///{settings['skvaider.config'].directory!s}/evaluate.sqlite3"
-        dbengine = get_engine(url)
+        dbengine = get_engine(settings["skvaider.config"].database_url)
 
     upgrade(dbengine)
 

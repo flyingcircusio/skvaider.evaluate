@@ -1,0 +1,14 @@
+# Frage-Antwort-Test, gleiches Programm wie eval.toml, aber gegen Ollama.
+# In runner.toml mit manifest = "eval.ollama.toml" registriert.
+
+[eval]
+name = "fragen-ollama"
+description = "Fragen aus testdaten.csv an das Ollama-Modell stellen und mit der Sollantwort vergleichen."
+entrypoint = "python -m fragen_eval"
+timeout_seconds = 900
+
+[env]
+BASE_URL = "https://ollama.hshbot.de/v1"
+MODEL = "qwen3.5:9b"
+
+# Ollama braucht keinen Schlüssel, deshalb keine [secrets].

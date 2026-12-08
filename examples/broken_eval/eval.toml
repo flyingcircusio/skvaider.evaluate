@@ -1,0 +1,5 @@
+[eval]
+name = "broken"
+description = "Schreibt eine ungültige Zeile und endet mit Exit-Code 1."
+entrypoint = "python -m broken_eval"
+timeout_seconds = 60

@@ -1,0 +1,15 @@
+# Manifest für den Runner, um die customer_test-Evaluation auszuführen.
+# Der Runner startet es mit der eigenen Umgebung dieses Projekts (pyproject.toml).
+#
+# Erik liest Modell und URL aus CUSTOMER_TEST_MODEL und CUSTOMER_TEST_URL.
+# Der Ollama-Server braucht keinen Schlüssel, deshalb keine [secrets].
+
+[eval]
+name = "erik-customer-test"
+description = "Eriks customer_test: Fragen aus test_set/test1.csv an die KI."
+entrypoint = "customer-test"
+timeout_seconds = 300
+
+[env]
+CUSTOMER_TEST_MODEL = "deepseek-coder-v2:16b"
+CUSTOMER_TEST_URL = "https://ollama.hshbot.de/api/generate"

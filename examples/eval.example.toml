@@ -1,0 +1,25 @@
+# Manifest eines Kunden-Repos (Vorlage)
+#
+# Liegt als eval.toml im Wurzelverzeichnis des Kunden-Repos. Der Runner kennt
+# keine Fachlichkeit: Er startet den entrypoint mit der Root-Umgebung und liest
+# danach den Ergebnisvertrag aus EVAL_OUTPUT_DIR.
+
+[eval]
+# Kurzer, eindeutiger Name der Evaluation.
+name = "rechnungsextraktion"
+description = "Prüft die Extraktion von Rechnungsfeldern."
+# Befehl, den der Runner im Kunden-Repo mit der Root-Umgebung ausführt.
+entrypoint = "python -m mein_eval"
+# Nach dieser Zeit wird das Programm abgebrochen, der Lauf endet mit "error".
+timeout_seconds = 600
+
+# Feste Parameter für das Kundenprogramm, als Umgebungsvariablen übergeben.
+# Werte müssen Zeichenketten sein.
+[env]
+LLM_BASE_URL = "https://llm.example.invalid/v1"
+LLM_MODEL = "gpt-oss-20b"
+
+# Nur die Namen. Die Werte kommen aus der Umgebung des Runners und stehen
+# nie in dieser Datei. "runner check" meldet fehlende Secrets.
+[secrets]
+names = ["LLM_API_KEY"]

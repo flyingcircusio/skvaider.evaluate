@@ -1,0 +1,54 @@
+# Runner-Konfiguration (Vorlage für eigene Installationen)
+#
+# Kopieren nach runner.toml und anpassen. Alle relativen Pfade gelten
+# relativ zum Arbeitsverzeichnis des Runners.
+#     skvaider-runner -c runner.toml db upgrade
+#     skvaider-runner -c runner.toml check <name>
+#     skvaider-runner -c runner.toml run <name>
+
+# Arbeitsverzeichnis für Laufzeitdaten. Die SQLite-Datenbank liegt unter
+# <directory>/evaluate.sqlite3.
+directory = "var/"
+
+# Basisverzeichnis für Laufergebnisse. Jeder Lauf bekommt ein eigenes
+# Unterverzeichnis <runs_dir>/<run_id>/. Ohne Angabe: <directory>/runs.
+runs_dir = "var/runs"
+
+# Dashboard (skvaider-runner serve). Ohne Zugriffsschutz, daher nur lokal.
+[server]
+host = "127.0.0.1"
+port = 8000
+
+# Registrierte Evaluationen. "name" ist der Name für die CLI, "path" zeigt auf
+# das Kunden-Repo mit seiner eval.toml. Jedes Repo läuft in seiner eigenen
+# Python-Umgebung aus seiner pyproject.toml und uv.lock.
+# Optional:
+#   manifest       = andere Manifest-Datei im selben Repo, z. B. für ein
+#                    zweites Modell
+#   python_project = Projekt, dessen Umgebung stattdessen genutzt wird
+#                    (nur zusammen mit path)
+#
+# Statt "path" lässt sich, wie bei GitHub-/Forgejo-Actions, ein Git-Repo
+# mit festem Stand eintragen. Der Runner klont es nach <directory>/repos/,
+# pinnt jeden Lauf auf einen Commit und speichert ihn als script_hash:
+#   repo   = "https://…", "ssh://…", "git@host:pfad" oder "file://…"
+#   ref    = Branch, Tag oder Commit-Hash
+#   subdir = optional: Unterverzeichnis mit der eval.toml
+# Zugangsdaten gehören nicht hierher, sondern in SSH-Schlüssel oder den
+# Git-Credential-Helper des Runner-Benutzers.
+# Optional auf oberster Ebene: allowed_repos = ["https://git.example.com/"]
+# beschränkt die erlaubten Quellen.
+[[evaluations]]
+name = "dummy"
+path = "examples/dummy_eval"
+
+# Eigenes Kunden-Repo eintragen:
+# [[evaluations]]
+# name = "rechnungsextraktion"
+# path = "/pfad/zu/mein-kunden-repo"
+
+# Oder aus einem Git-Repo mit festem Tag:
+# [[evaluations]]
+# name = "rechnungsextraktion"
+# repo = "git@git.example.com:evals/rechnungen.git"
+# ref = "v1.0"

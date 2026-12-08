@@ -1,0 +1,9 @@
+[project]
+name = "broken-eval"
+version = "0.1.0"
+description = "Absichtlich fehlerhaftes Kundenprogramm zum Testen des Runners."
+requires-python = ">=3.12"
+dependencies = []
+
+[tool.uv]
+package = false

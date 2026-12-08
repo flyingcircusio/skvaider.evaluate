@@ -1,0 +1,9 @@
+[project]
+name = "dummy-eval"
+version = "0.1.0"
+description = "Beispiel-Kundenprogramm für den Runner, ohne LLM und ohne Netz."
+requires-python = ">=3.12"
+dependencies = []
+
+[tool.uv]
+package = false
