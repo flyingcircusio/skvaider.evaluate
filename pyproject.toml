@@ -81,4 +81,4 @@ venvPath = "."
 pythonVersion = "3.14"
 venv = ".devenv/state/venv"
 extraPaths = ["src", "examples", "examples/customer_test/src"]
-include = ["src", "examples", "Team_uebungen"]
+include = ["src", "examples"]
