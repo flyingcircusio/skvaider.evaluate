@@ -118,3 +118,27 @@ def test_aggregate_without_run_info_or_results():
     assert result.total == 0
     assert result.latency_p50_ms is None
     assert result.model is None
+
+
+def test_manifest_secrets_from_maps_program_name_to_runner_name(tmp_path: Path):
+    (tmp_path / "eval.toml").write_text(
+        '[eval]\nname = "x"\nentrypoint = "y"\n'
+        '[secrets]\nnames = ["OPENAI_API_KEY", "OTHER"]\n'
+        'from = { OPENAI_API_KEY = "FCIO_AI_SECRET" }\n',
+        encoding="utf-8",
+    )
+    secrets = Manifest.load(tmp_path).secrets
+
+    assert secrets.source("OPENAI_API_KEY") == "FCIO_AI_SECRET"
+    assert secrets.source("OTHER") == "OTHER"
+
+
+def test_manifest_secrets_from_must_refer_to_named_secrets(tmp_path: Path):
+    (tmp_path / "eval.toml").write_text(
+        '[eval]\nname = "x"\nentrypoint = "y"\n'
+        '[secrets]\nnames = ["OPENAI_API_KEY"]\n'
+        'from = { OPENAI_KEY = "FCIO_AI_SECRET" }\n',
+        encoding="utf-8",
+    )
+    with pytest.raises(ValidationError, match="OPENAI_KEY"):
+        Manifest.load(tmp_path)

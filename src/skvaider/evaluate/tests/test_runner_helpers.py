@@ -57,6 +57,44 @@ def test_build_env_adds_only_named_secrets_and_run_metadata(
     assert env["EVAL_OUTPUT_DIR"] == str(tmp_path)
 
 
+def test_build_env_maps_secret_from_runner_name(tmp_path: Path, monkeypatch):
+    manifest = Manifest.model_validate(
+        {
+            "eval": {"name": "sample", "entrypoint": "python sample.py"},
+            "secrets": {
+                "names": ["OPENAI_API_KEY"],
+                "from": {"OPENAI_API_KEY": "RUNNER_SOURCE_SECRET"},
+            },
+        }
+    )
+    monkeypatch.delenv("OPENAI_API_KEY", raising=False)
+    monkeypatch.setenv("RUNNER_SOURCE_SECRET", "mapped")
+
+    assert runner.missing_secrets(manifest) == []
+    env = runner.build_env(manifest, 1, tmp_path)
+
+    assert env["OPENAI_API_KEY"] == "mapped"
+    assert "RUNNER_SOURCE_SECRET" not in env
+
+
+def test_missing_mapped_secret_reports_runner_name(monkeypatch):
+    manifest = Manifest.model_validate(
+        {
+            "eval": {"name": "sample", "entrypoint": "python sample.py"},
+            "secrets": {
+                "names": ["OPENAI_API_KEY"],
+                "from": {"OPENAI_API_KEY": "RUNNER_SOURCE_SECRET"},
+            },
+        }
+    )
+    monkeypatch.setenv("OPENAI_API_KEY", "present-but-irrelevant")
+    monkeypatch.delenv("RUNNER_SOURCE_SECRET", raising=False)
+
+    assert runner.missing_secrets(manifest) == [
+        "RUNNER_SOURCE_SECRET (für OPENAI_API_KEY)"
+    ]
+
+
 def test_uv_command_uses_executable_and_splits_entrypoint(monkeypatch):
     monkeypatch.setattr(runner.shutil, "which", lambda _: "/tools/uv")
 

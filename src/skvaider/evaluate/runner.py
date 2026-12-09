@@ -92,7 +92,15 @@ def utcnow() -> datetime:
 
 
 def missing_secrets(manifest: Manifest) -> list[str]:
-    return [name for name in manifest.secrets.names if name not in os.environ]
+    secrets = manifest.secrets
+    missing = []
+    for name in secrets.names:
+        source = secrets.source(name)
+        if source not in os.environ:
+            missing.append(
+                source if source == name else f"{source} (für {name})"
+            )
+    return missing
 
 
 def base_env() -> dict[str, str]:
@@ -108,7 +116,7 @@ def build_env(manifest: Manifest, run_id: int, run_dir: Path) -> dict[str, str]:
     env = base_env()
     env.update(manifest.env)
     for name in manifest.secrets.names:
-        env[name] = os.environ[name]
+        env[name] = os.environ[manifest.secrets.source(name)]
     env["EVAL_RUN_ID"] = str(run_id)
     env["EVAL_OUTPUT_DIR"] = str(run_dir)
     return env

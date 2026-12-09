@@ -10,7 +10,13 @@ import tomllib
 from pathlib import Path
 from typing import Any, Literal
 
-from pydantic import BaseModel, ConfigDict, Field, ValidationError
+from pydantic import (
+    BaseModel,
+    ConfigDict,
+    Field,
+    ValidationError,
+    model_validator,
+)
 
 SCHEMA_VERSION = "1.0"
 MANIFEST_FILE = "eval.toml"
@@ -31,7 +37,26 @@ class EvalSection(Strict):
 
 
 class SecretsSection(Strict):
+    # Names the customer program reads from its environment.
     names: list[str] = []
+    # Optional: program name -> name in the runner's environment, for when
+    # the operator stores a secret under a different name. Unmapped names are
+    # read under their own name.
+    from_: dict[str, str] = Field(default={}, alias="from")
+
+    @model_validator(mode="after")
+    def _from_refers_to_names(self) -> SecretsSection:
+        unknown = sorted(set(self.from_) - set(self.names))
+        if unknown:
+            raise ValueError(
+                "secrets.from nennt Secrets, die nicht in secrets.names stehen: "
+                + ", ".join(unknown)
+            )
+        return self
+
+    def source(self, name: str) -> str:
+        """Name under which the runner finds the secret ``name``."""
+        return self.from_.get(name, name)
 
 
 class Manifest(Strict):

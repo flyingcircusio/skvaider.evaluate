@@ -23,3 +23,7 @@ LLM_MODEL = "gpt-oss-20b"
 # nie in dieser Datei. "runner check" meldet fehlende Secrets.
 [secrets]
 names = ["LLM_API_KEY"]
+# Optional: Liegt ein Secret beim Runner unter einem anderen Namen, ordnet
+# "from" zu: Name im Programm = Name in der Umgebung des Runners. Das Programm
+# sieht nur den Namen links.
+# from = { LLM_API_KEY = "FCIO_AI_SECRET" }
