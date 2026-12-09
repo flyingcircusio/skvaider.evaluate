@@ -110,8 +110,8 @@ subdir = "germeval"
 # Qwen 4 35B-A3B aus dem GitHub-Repo; eval.qwen4.toml muss dafür in
 # germeval/ hochgeladen sein. Braucht OPENAI_API_KEY.
 [[evaluations]]
-name = "germeval-repo-qwen4"
+name = "germeval-repo-fc-gpt120"
 repo = "https://github.com/drpatrickbartels/evaluation.git"
 ref = "main"
 subdir = "germeval"
-manifest = "eval.qwen4.toml"
+manifest = "eval.fc.gpt120.toml"
